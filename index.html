@@ -1,826 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sasha Snova — Media Artist</title>
-  <meta name="description" content="Sasha Snova is a media artist working with moving image, generative AI, and live performance. Belgrade, Serbia.">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="Sasha Snova">
-  <meta property="og:title" content="Sasha Snova — Media Artist">
-  <meta property="og:description" content="Media artist working with moving image, generative AI, and live performance. Belgrade, Serbia.">
-  <meta property="og:url" content="https://sashasnova.com">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://sashasnova.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Fragment+Mono:ital@0;1&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:    #070605;
-      --ink:   #d8d2c4;
-      --dim:   #5a5550;
-      --faint: #141210;
-      --warm:  #c8bfaa;
-      --thread:#2a2620;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Fragment Mono', monospace;
-      font-size: 11.5px;
-      line-height: 1.75;
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      padding: 22px 44px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      mix-blend-mode: normal;
-    }
-
-    /* fade gradient behind nav so it reads over images */
-    nav::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      bottom: -40px;
-      background: linear-gradient(var(--bg) 60%, transparent);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .nav-logo {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-style: normal;
-      font-weight: 300;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: 0.08em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-    }
-
-    .nav-links a {
-      font-size: 9.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--dim);
-      text-decoration: none;
-      transition: color 0.25s;
-    }
-
-    .nav-links a:hover { color: var(--ink); }
-
-    /* ══════════════════════════════════════
-       HERO — Mnemosyne panel
-    ══════════════════════════════════════ */
-    #hero {
-      min-height: 100vh;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--faint);
-    }
-
-    /* floating image panels */
-    .panel {
-      position: absolute;
-      background: #0f0e0c;
-      overflow: hidden;
-    }
-
-    .panel img,
-    .panel video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.75;
-      display: block;
-    }
-
-    /* placeholder state */
-    .panel-ph {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      padding: 8px 10px;
-    }
-
-    .panel-ph span {
-      font-size: 8px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #1e1c18;
-    }
-
-    /* SVG thread layer */
-    .threads {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* panel captions */
-    .panel-cap {
-      position: absolute;
-      font-size: 8px;
-      letter-spacing: 0.1em;
-      color: var(--dim);
-      line-height: 1.6;
-      z-index: 3;
-    }
-
-    /* hero name */
-    .hero-name {
-      position: absolute;
-      z-index: 4;
-      bottom: 60px;
-      left: 44px;
-    }
-
-    .hero-name h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(64px, 10vw, 148px);
-      font-weight: 200;
-      font-style: italic;
-      line-height: 0.87;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-
-    .hero-name .sub {
-      margin-top: 16px;
-      font-size: 9.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--dim);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hero-name .sub::before {
-      content: '';
-      display: block;
-      width: 28px;
-      height: 1px;
-      background: var(--thread);
-    }
-
-    /* ══════════════════════════════════════
-       ABOUT
-    ══════════════════════════════════════ */
-    #about {
-      padding: 96px 44px 96px;
-      border-bottom: 1px solid var(--faint);
-      display: grid;
-      grid-template-columns: 44px 1fr 1fr;
-      gap: 0 64px;
-    }
-
-    .about-marker {
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      color: var(--dim);
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      align-self: start;
-      padding-top: 4px;
-    }
-
-    .about-body p {
-      font-size: 13.5px;
-      line-height: 1.85;
-      color: var(--ink);
-      font-family: 'Fraunces', serif;
-      font-weight: 300;
-      margin-bottom: 24px;
-    }
-
-    .about-body p:last-child { margin-bottom: 0; }
-
-    .about-body .lede {
-      font-style: italic;
-      font-size: clamp(17px, 2.2vw, 24px);
-      line-height: 1.45;
-      color: var(--warm);
-      margin-bottom: 32px;
-    }
-
-    .about-body p.small {
-      font-family: 'Fragment Mono', monospace;
-      font-size: 11px;
-      color: var(--dim);
-      font-style: normal;
-    }
-
-    .about-index {
-      align-self: start;
-      border-left: 1px solid var(--faint);
-      padding-left: 44px;
-    }
-
-    .idx-row {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--faint);
-      display: grid;
-      grid-template-columns: 90px 1fr;
-      gap: 12px;
-    }
-
-    .idx-row:last-child { border-bottom: none; }
-
-    .idx-key {
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--dim);
-      padding-top: 1px;
-    }
-
-    .idx-val {
-      font-size: 11.5px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .idx-val a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--thread);
-      transition: border-color 0.2s;
-    }
-
-    .idx-val a:hover { border-color: var(--dim); }
-
-    /* ══════════════════════════════════════
-       WORKS — Atlas panel arrangement
-    ══════════════════════════════════════ */
-    #works {
-      border-bottom: 1px solid var(--faint);
-    }
-
-    .works-header {
-      padding: 32px 44px;
-      border-bottom: 1px solid var(--faint);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .works-header .wh-left {
-      display: flex;
-      align-items: baseline;
-      gap: 20px;
-    }
-
-    .sec-num {
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      color: var(--dim);
-    }
-
-    .sec-t {
-      font-size: 9.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--dim);
-    }
-
-    .works-header .wh-note {
-      font-size: 9px;
-      color: #2e2c28;
-      font-style: italic;
-    }
-
-    /* atlas canvas */
-    .atlas {
-      position: relative;
-      min-height: 900px;
-      overflow: hidden;
-    }
-
-    /* SVG threads inside atlas */
-    .atlas-threads {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* work panels */
-    .w-panel {
-      position: absolute;
-      background: #0d0c0a;
-      z-index: 3;
-      cursor: default;
-      transition: z-index 0s;
-    }
-
-    .w-panel:hover { z-index: 10; }
-
-    .w-panel .w-img {
-      display: block;
-      overflow: hidden;
-    }
-
-    .w-panel .w-img img,
-    .w-panel .w-img video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0.7;
-      transition: opacity 0.4s;
-    }
-
-    .w-panel:hover .w-img img,
-    .w-panel:hover .w-img video { opacity: 0.9; }
-
-    .w-panel .w-img .w-ph {
-      width: 100%;
-      height: 100%;
-      background: #0f0e0c;
-      display: flex;
-      align-items: flex-end;
-      padding: 8px 10px;
-      min-height: 60px;
-    }
-
-    .w-panel .w-img .w-ph span {
-      font-size: 8px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #1e1c18;
-    }
-
-    .w-panel .w-caption {
-      padding: 10px 12px 12px;
-      border-top: 1px solid #161412;
-    }
-
-    .w-caption .w-title {
-      font-family: 'Fraunces', serif;
-      font-size: 15px;
-      font-style: italic;
-      font-weight: 300;
-      color: var(--warm);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .w-caption .w-meta {
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      color: var(--dim);
-      line-height: 1.65;
-    }
-
-    .w-caption .w-year {
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: #2e2c28;
-      margin-bottom: 4px;
-    }
-
-    /* ══════════════════════════════════════
-       CV
-    ══════════════════════════════════════ */
-    #cv {
-      border-bottom: 1px solid var(--faint);
-    }
-
-    .cv-header {
-      padding: 32px 44px;
-      border-bottom: 1px solid var(--faint);
-      display: flex;
-      align-items: baseline;
-      gap: 20px;
-    }
-
-    .cv-body {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .cv-col {
-      padding: 56px 44px;
-    }
-
-    .cv-col:first-child {
-      border-right: 1px solid var(--faint);
-    }
-
-    .cv-group { margin-bottom: 44px; }
-    .cv-group:last-child { margin-bottom: 0; }
-
-    .cv-gtitle {
-      font-size: 8.5px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--dim);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--faint);
-      margin-bottom: 0;
-    }
-
-    .cv-entry {
-      display: grid;
-      grid-template-columns: 42px 1fr;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--faint);
-    }
-
-    .cv-entry:last-child { border-bottom: none; }
-
-    .cv-y {
-      font-size: 9px;
-      color: var(--dim);
-      padding-top: 1px;
-      letter-spacing: 0.05em;
-    }
-
-    .cv-t {
-      font-size: 11.5px;
-      line-height: 1.65;
-      color: var(--ink);
-    }
-
-    .cv-t em {
-      font-family: 'Fraunces', serif;
-      font-style: italic;
-      font-size: 13px;
-      font-weight: 300;
-    }
-
-    .cv-t small {
-      display: block;
-      font-size: 10px;
-      color: var(--dim);
-      margin-top: 2px;
-      line-height: 1.5;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      padding: 32px 44px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    footer p, footer a {
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      color: var(--dim);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    footer a:hover { color: var(--ink); }
-    .footer-links { display: flex; gap: 24px; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      nav { padding: 20px 20px; }
-      #about {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 64px 20px;
-      }
-      .about-marker { writing-mode: horizontal-tb; transform: none; }
-      .about-index { border-left: none; border-top: 1px solid var(--faint); padding-left: 0; padding-top: 32px; }
-      .atlas { min-height: 1400px; }
-      .cv-body { grid-template-columns: 1fr; }
-      .cv-col:first-child { border-right: none; border-bottom: 1px solid var(--faint); }
-      .cv-col { padding: 40px 20px; }
-      .cv-header, .works-header { padding: 24px 20px; }
-      footer { padding: 24px 20px; }
-      .hero-name { left: 20px; bottom: 40px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasha Snova — Media Artist</title>
+<meta name="description" content="Sasha Snova is a Belgrade-based media artist working with generative systems, biological signals and machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Serif+SC:wght@300&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#f0efed;--ink:#20211e;--graph:#deddd9;--rule:#c9c9c5;--dot:#42b58a;--violet:#7456ff;--margin:31px;--label-col:338px;--ease-out:cubic-bezier(0.22,1,0.36,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background-color:var(--ground);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{background-color:var(--ground);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.site-header{height:84px;padding:30px var(--margin) 0;display:flex;align-items:flex-start;justify-content:space-between;font-size:16px;line-height:20px;letter-spacing:-0.4px;position:relative;z-index:10}
+.availability{display:inline-flex;align-items:center;gap:10px}
+.availability-dot{width:10px;height:10px;border-radius:50%;background-color:var(--dot);flex-shrink:0}
+.site-nav{display:flex;align-items:center;gap:18px}
+.nav-link,.footer-link,.bio-link{position:relative;display:inline-block;transition:opacity 120ms ease}
+.nav-link::after,.footer-link::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:1px;background-color:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform 180ms var(--ease-out)}
+.nav-link:hover::after,.nav-link:focus-visible::after,.footer-link:hover::after,.footer-link:focus-visible::after,.nav-link.on::after{transform:scaleX(1)}
+.nav-link:active,.footer-link:active,.bio-link:active{opacity:.45}
+.hero{position:relative;height:924px;width:100%;overflow:hidden}
+.hero-graph{position:absolute;top:130px;left:60px;right:60px;bottom:0;z-index:0;background-image:linear-gradient(to right,var(--graph) 1px,transparent 1px),linear-gradient(to bottom,var(--graph) 1px,transparent 1px);background-size:120px 120px;will-change:transform,clip-path;pointer-events:none}
+.hero-statement{position:relative;z-index:2;padding:94px var(--margin) 0;max-width:calc(1100px + var(--margin)*2);font-size:80px;line-height:82px;font-weight:400;letter-spacing:-4.2px}
+.hero-line{display:block;overflow:hidden;padding-bottom:4px;margin-bottom:-4px}
+.hero-line-inner{display:block;will-change:transform,opacity}
+.hero-specimen{position:absolute;top:245px;left:50%;transform:translateX(-50%);width:456px;height:450px;background-color:var(--violet);z-index:1;overflow:hidden}
+.hero-specimen img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;will-change:transform;opacity:0;transition:opacity 1400ms ease}
+.hero-specimen img.on{opacity:1}
+.bio-link{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.bio-link:hover{opacity:.65}
+.ledger{margin-bottom:179px}
+.ledger--first{margin-top:89px}
+.ledger--last{margin-bottom:0}
+.ledger-heading{padding:0 var(--margin);margin-bottom:89px;font-size:64px;line-height:67px;font-weight:400;letter-spacing:-3.3px}
+.ledger-list{list-style:none}
+.ledger-row{position:relative;display:grid;grid-template-columns:var(--label-col) 1fr;padding:20px var(--margin) 22px;font-size:20px;line-height:28px;letter-spacing:-0.5px;min-height:68px;cursor:default}
+.ledger-label{padding-right:24px}
+.ledger-values{display:flex;flex-direction:column;gap:20px}
+.ledger-rule{position:absolute;left:0;right:0;bottom:0;height:1px;background-color:var(--rule);transform-origin:left center;pointer-events:none}
+.ledger-rule-hover{position:absolute;left:0;bottom:0;width:calc(var(--margin) + var(--label-col));height:1px;background-color:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform 220ms var(--ease-out);pointer-events:none}
+.ledger-row:hover .ledger-rule-hover,.ledger-row:focus-within .ledger-rule-hover{transform:scaleX(1)}
+.site-footer{height:301px;padding:31px var(--margin);display:flex;align-items:center;justify-content:space-between}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;font-size:20px;line-height:26px;letter-spacing:-0.4px}
+.footer-wordmark-wrap{overflow:visible;display:flex;justify-content:flex-end}
+.footer-wordmark{font-family:'Noto Serif SC',Georgia,serif;font-weight:300;font-size:49px;line-height:1.1;letter-spacing:-2px;display:inline-block;transform:scaleX(1.1);transform-origin:right center;white-space:nowrap;will-change:clip-path}
+/* content-only additions, same type scale as ledger rows */
+.prose{padding:0 var(--margin);max-width:calc(820px + var(--margin)*2);font-size:20px;line-height:28px;letter-spacing:-0.5px}
+.prose p+p{margin-top:20px}
+.prose-wrap{margin-bottom:120px}
+.sub{padding:0 var(--margin);margin:0 0 28px;font-size:20px;line-height:28px;letter-spacing:-0.5px}
+.ph{opacity:.4}
+.dim{opacity:.5}
+.media{padding:0 var(--margin);margin:0 0 60px}
+.media img,.media iframe{display:block;width:100%;border:0}
+.media iframe{aspect-ratio:16/9}
+.media figcaption{font-size:14px;line-height:20px;margin-top:10px;opacity:.6}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.ledger-label a,.ledger-values a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pn{display:flex;justify-content:space-between;padding:40px var(--margin) 0;font-size:20px;letter-spacing:-0.5px}
+/* motion */
+.motion-ready .site-header{opacity:0;transition:opacity 300ms var(--ease-out)}
+.motion-ready.loaded .site-header{opacity:1}
+.motion-ready .hero-line-inner{transform:translateY(24px);opacity:0;transition:transform 700ms var(--ease-out),opacity 700ms var(--ease-out)}
+.motion-ready.loaded .hero-line-inner{transform:none;opacity:1}
+.motion-ready .hero-graph{clip-path:inset(0 100% 0 0);transition:clip-path 900ms linear 400ms}
+.motion-ready.loaded .hero-graph{clip-path:inset(0)}
+.motion-ready .hero-specimen{clip-path:inset(50%);transition:clip-path 800ms var(--ease-out) 700ms}
+.motion-ready.loaded .hero-specimen{clip-path:inset(0)}
+.motion-ready .hero-specimen img{transform:scale(1.04);transition:transform 800ms var(--ease-out) 700ms,opacity 1400ms ease}
+.motion-ready.loaded .hero-specimen img{transform:scale(1)}
+.motion-ready .prose,.motion-ready .media,.motion-ready .sub,.motion-ready .pn{opacity:0;transition:opacity 500ms ease-out}
+.motion-ready .prose.is-visible,.motion-ready .media.is-visible,.motion-ready .sub.is-visible,.motion-ready .pn.is-visible{opacity:1}
+.motion-ready .ledger-heading{opacity:0;transform:translateY(16px);transition:transform 600ms var(--ease-out),opacity 600ms var(--ease-out)}
+.motion-ready .ledger-heading.is-visible{opacity:1;transform:none}
+.motion-ready .ledger-row .ledger-rule{transform:scaleX(0);transition:transform 600ms var(--ease-out)}
+.motion-ready .ledger-row.is-visible .ledger-rule{transform:scaleX(1)}
+.motion-ready .ledger-row .ledger-label,.motion-ready .ledger-row .ledger-values{opacity:0;transition:opacity 450ms ease-out 150ms}
+.motion-ready .ledger-row.is-visible .ledger-label,.motion-ready .ledger-row.is-visible .ledger-values{opacity:1}
+.motion-ready .footer-wordmark{clip-path:inset(0 100% 0 0);transition:clip-path 900ms var(--ease-out)}
+.motion-ready .footer-wordmark.is-visible{clip-path:inset(0)}
+@media(min-width:1501px){.hero-statement{font-size:5.7vw;line-height:1.025;max-width:78vw}.ledger-heading{font-size:4.6vw;line-height:1.047}}
+@media(max-width:900px){
+:root{--margin:20px;--label-col:140px}
+.site-header{font-size:13px;line-height:18px}
+.site-nav{gap:12px}
+.hero{height:700px}
+.hero-statement{padding-top:64px;font-size:47px;line-height:50px;letter-spacing:-2.2px}
+.hero-line{display:inline;overflow:visible;padding-bottom:0;margin-bottom:0}
+.hero-line-inner{display:inline}
+.hero-line::after{content:' '}
+.hero-graph{top:110px;left:20px;right:20px;background-size:80px 80px}
+.hero-specimen{top:260px;width:320px;height:315px}
+.ledger{margin-bottom:120px}
+.ledger--first{margin-top:65px}
+.ledger--last{margin-bottom:0}
+.ledger-heading{font-size:42px;line-height:45px;letter-spacing:-2px;margin-bottom:65px}
+.ledger-row{font-size:14px;line-height:20px;letter-spacing:-0.3px;min-height:54px}
+.ledger-values{gap:14px;max-width:190px}
+.prose,.sub,.pn{font-size:16px;line-height:24px}
+.footer-wordmark{font-size:35px;letter-spacing:-1.4px}}
+@media(max-width:500px){
+.site-header{height:70px;padding-top:24px}
+.availability span:last-child{display:none}
+.hero{height:620px}
+.hero-statement{padding-top:40px;font-size:38px;line-height:41px;letter-spacing:-1.8px}
+.hero-specimen{top:290px;width:245px;height:242px}
+.ledger{margin-bottom:70px}
+.ledger--last{margin-bottom:0}
+.ledger-heading{font-size:34px;line-height:37px;letter-spacing:-1.6px;margin-bottom:42px}
+.ledger-row{display:block;padding:16px var(--margin) 18px}
+.ledger-label{padding-right:0;margin-bottom:8px}
+.ledger-values{max-width:none;gap:10px}
+.ledger-rule-hover{width:100%}
+.site-footer{height:230px;padding:24px var(--margin)}
+.footer-links{font-size:16px;line-height:22px}
+.footer-wordmark{font-size:29px;letter-spacing:-1px}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.motion-ready *{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#hero">Sasha Snova</a>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#works">Works</a>
-    <a href="#cv">CV</a>
-    <a href="mailto:your@email.com">Contact</a><!-- REPLACE -->
-  </div>
-</nav>
-
-<!-- ══ HERO ══ -->
-<div id="hero">
-
-  <!-- Thread SVG behind panels -->
-  <svg class="threads" viewBox="0 0 1440 900" preserveAspectRatio="none">
-    <line x1="320" y1="200" x2="620" y2="340" stroke="#1e1c18" stroke-width="0.7" stroke-dasharray="3,7"/>
-    <line x1="620" y1="340" x2="980" y2="180" stroke="#1e1c18" stroke-width="0.7" stroke-dasharray="3,7"/>
-    <line x1="980" y1="180" x2="1200" y2="480" stroke="#1e1c18" stroke-width="0.7" stroke-dasharray="3,7"/>
-    <line x1="320" y1="200" x2="180" y2="500" stroke="#1e1c18" stroke-width="0.5" stroke-dasharray="2,9"/>
-    <line x1="620" y1="340" x2="820" y2="560" stroke="#1e1c18" stroke-width="0.5" stroke-dasharray="2,9"/>
-  </svg>
-
-  <!-- Panel A — large left -->
-  <div class="panel" style="left:8%;top:14%;width:22%;aspect-ratio:3/4;z-index:3;">
-    <div class="panel-ph"><span>image</span></div>
-  </div>
-
-  <!-- Panel B — centre -->
-  <div class="panel" style="left:36%;top:9%;width:26%;aspect-ratio:16/9;z-index:3;">
-    <div class="panel-ph"><span>image</span></div>
-  </div>
-
-  <!-- Panel C — upper right -->
-  <div class="panel" style="right:6%;top:12%;width:18%;aspect-ratio:4/5;z-index:3;">
-    <div class="panel-ph"><span>image</span></div>
-  </div>
-
-  <!-- Panel D — mid right -->
-  <div class="panel" style="right:8%;top:50%;width:22%;aspect-ratio:16/10;z-index:3;">
-    <div class="panel-ph"><span>image</span></div>
-  </div>
-
-  <!-- Panel E — centre low -->
-  <div class="panel" style="left:40%;top:54%;width:20%;aspect-ratio:1/1;z-index:3;">
-    <div class="panel-ph"><span>image</span></div>
-  </div>
-
-  <!-- small caption annotations -->
-  <div class="panel-cap" style="left:8%;top:calc(14% + 22vw * 4/3 + 6px);">I. Belgrade, 2026</div>
-  <div class="panel-cap" style="left:36%;top:calc(9% + 26vw * 9/16 + 6px);">II. Imprint</div>
-  <div class="panel-cap" style="right:6%;top:calc(12% + 18vw * 5/4 + 6px);">III.</div>
-
-  <!-- Hero name block -->
-  <div class="hero-name">
-    <h1>Sasha<br>Snova</h1>
-    <div class="sub">Media Artist · Belgrade</div>
-  </div>
-
-</div>
-
-<!-- ══ ABOUT ══ -->
-<section id="about">
-  <div class="about-marker">01 — About</div>
-
-  <div class="about-body">
-    <p class="lede">
-      The image is not a goal — but a trace of the collision between body and system.
-    </p>
-    <p>
-      Sasha Snova is a media artist working with moving image, generative AI, and live performance. With a background in film and television, she works across moving image and real-time systems.
-    </p>
-    <p>
-      Her practice engages the body and environment as sources of signal — where physiological and spatial data become parameters that shape the behaviour of a moving image. The visual does not function as representation, but as the output of a system responding to live conditions.
-    </p>
-    <p>
-      Rather than producing fixed images, she constructs environments in which perception shifts between states of stability and disruption. Her work is drawn to liminal states: moments when the familiar begins to feel strange, when reality seems to crack and something uncertain starts to emerge.
-    </p>
-    <p class="small">
-      Since 2025 she organises BYOB (Bring Your Own Beamer) in Belgrade — an open platform for media artists.
-    </p>
-  </div>
-
-  <div class="about-index">
-    <div class="idx-row">
-      <span class="idx-key">Born</span>
-      <span class="idx-val">1991</span>
-    </div>
-    <div class="idx-row">
-      <span class="idx-key">Based</span>
-      <span class="idx-val">Belgrade, Serbia</span>
-    </div>
-    <div class="idx-row">
-      <span class="idx-key">Practice</span>
-      <span class="idx-val">Body and environment as sources of signal. The visual as output of a live system — not representation, but response. Environments in which perception shifts between stability and disruption.</span>
-    </div>
-    <div class="idx-row">
-      <span class="idx-key">Tools</span>
-      <span class="idx-val">TouchDesigner · Resolume · Stable Diffusion · StreamDiffusion · ComfyUI · EEG · motion tracking</span>
-    </div>
-    <div class="idx-row">
-      <span class="idx-key">Education</span>
-      <span class="idx-val">MA Film Production<br>RSVPU, 2013</span>
-    </div>
-    <div class="idx-row">
-      <span class="idx-key">Contact</span>
-      <span class="idx-val">
-        <a href="mailto:your@email.com">your@email.com</a><br><!-- REPLACE -->
-        <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a> ·
-        <a href="https://t.me/yourhandle" target="_blank">Telegram</a><!-- REPLACE -->
-      </span>
-    </div>
-  </div>
-</section>
-
-<!-- ══ WORKS ══ -->
-<section id="works">
-  <div class="works-header">
-    <div class="wh-left">
-      <span class="sec-num">02</span>
-      <span class="sec-t">Works</span>
-    </div>
-    <span class="wh-note">Tafel I — VII</span>
-  </div>
-
-  <div class="atlas">
-
-    <!-- Atlas thread connections -->
-    <svg class="atlas-threads" viewBox="0 0 1440 900" preserveAspectRatio="none">
-      <!-- I → II -->
-      <line x1="280" y1="180" x2="560" y2="240" stroke="#1e1c18" stroke-width="0.8" stroke-dasharray="3,6"/>
-      <!-- II → III -->
-      <line x1="680" y1="220" x2="1020" y2="130" stroke="#1e1c18" stroke-width="0.8" stroke-dasharray="3,6"/>
-      <!-- I → IV -->
-      <line x1="180" y1="310" x2="260" y2="530" stroke="#1e1c18" stroke-width="0.6" stroke-dasharray="2,8"/>
-      <!-- II → V -->
-      <line x1="620" y1="330" x2="730" y2="540" stroke="#1e1c18" stroke-width="0.6" stroke-dasharray="2,8"/>
-      <!-- III → VI -->
-      <line x1="1100" y1="270" x2="1180" y2="500" stroke="#1e1c18" stroke-width="0.6" stroke-dasharray="2,8"/>
-      <!-- IV → V -->
-      <line x1="380" y1="610" x2="660" y2="630" stroke="#1e1c18" stroke-width="0.5" stroke-dasharray="2,10"/>
-      <!-- VI → VII -->
-      <line x1="1080" y1="650" x2="860" y2="740" stroke="#1e1c18" stroke-width="0.5" stroke-dasharray="2,10"/>
-    </svg>
-
-    <!-- PANEL I — Imprint (in development) -->
-    <div class="w-panel" style="left:30%;top:3%;width:26%;">
-      <div class="w-img" style="aspect-ratio:16/9;">
-        <div class="w-ph"><span>image / video</span></div>
-        <!-- <img src="imprint.jpg" alt=""> -->
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2026 — · I</div>
-        <div class="w-title">Imprint</div>
-        <div class="w-meta">Generative video · live darkroom photochemical printing on stage<br><span style="font-style:italic;color:#3a3630;">in development</span></div>
-      </div>
-    </div>
-
-    <!-- PANEL II — Subconscious Negativity -->
-    <div class="w-panel" style="left:4%;top:5%;width:22%;">
-      <div class="w-img" style="aspect-ratio:3/4;">
-        <div class="w-ph"><span>image / video</span></div>
-        <!-- <img src="subconscious-negativity.jpg" alt=""> -->
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2026 · II</div>
-        <div class="w-title">Subconscious Negativity</div>
-        <div class="w-meta">EEG performance · real-time generative video<br>Sound: Vladimir Razhev</div>
-      </div>
-    </div>
-
-    <!-- PANEL III — Turbid Waters -->
-    <div class="w-panel" style="right:4%;top:4%;width:20%;">
-      <div class="w-img" style="aspect-ratio:4/5;">
-        <div class="w-ph"><span>image / video</span></div>
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2025 · III</div>
-        <div class="w-title">Turbid Waters</div>
-        <div class="w-meta">Multimedia performance<br>Performance Art Salon, Belgrade</div>
-      </div>
-    </div>
-
-    <!-- PANEL IV — Latent Rite -->
-    <div class="w-panel" style="left:3%;top:52%;width:24%;">
-      <div class="w-img" style="aspect-ratio:16/10;">
-        <div class="w-ph"><span>image / video</span></div>
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2025 · IV</div>
-        <div class="w-title">Latent Rite</div>
-        <div class="w-meta">Immersive installation · Solo show<br>KP Radionica, Belgrade</div>
-      </div>
-    </div>
-
-    <!-- PANEL V — Slightly Trembling -->
-    <div class="w-panel" style="left:33%;top:49%;width:19%;">
-      <div class="w-img" style="aspect-ratio:1/1;">
-        <div class="w-ph"><span>image / video</span></div>
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2025 · V</div>
-        <div class="w-title">Slightly Trembling</div>
-        <div class="w-meta">Media performance<br>KP Radionica, Belgrade</div>
-      </div>
-    </div>
-
-    <!-- PANEL VI — Oracle -->
-    <div class="w-panel" style="right:5%;top:46%;width:21%;">
-      <div class="w-img" style="aspect-ratio:3/2;">
-        <div class="w-ph"><span>image / video</span></div>
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2016 · VI</div>
-        <div class="w-title">Oracle</div>
-        <div class="w-meta">Interactive installation<br>Undark Festival, Ekaterinburg</div>
-      </div>
-    </div>
-
-    <!-- PANEL VII — Urbaurus, small, bottom -->
-    <div class="w-panel" style="left:58%;top:76%;width:16%;">
-      <div class="w-img" style="aspect-ratio:4/3;">
-        <div class="w-ph"><span>image / video</span></div>
-      </div>
-      <div class="w-caption">
-        <div class="w-year">2015 · VII</div>
-        <div class="w-title">Urbaurus</div>
-        <div class="w-meta">Interactive installation<br>Undark Festival, Ekaterinburg</div>
-      </div>
-    </div>
-
-  </div><!-- /atlas -->
-</section>
-
-<!-- ══ CV ══ -->
-<section id="cv">
-  <div class="cv-header">
-    <span class="sec-num">03</span>
-    <span class="sec-t">CV</span>
-  </div>
-  <div class="cv-body">
-
-    <div class="cv-col">
-      <div class="cv-group">
-        <div class="cv-gtitle">Performances &amp; Exhibitions</div>
-        <div class="cv-entry"><span class="cv-y">2026</span><span class="cv-t"><em>Subconscious Negativity</em><small>EEG performance · BYOB Belgrade #2</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2025</span><span class="cv-t"><em>Latent Rite</em><small>Immersive installation, solo show · KP Radionica, Belgrade</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2025</span><span class="cv-t"><em>Slightly Trembling</em><small>Media performance · KP Radionica, Belgrade</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2025</span><span class="cv-t"><em>Turbid Waters</em><small>Performance Art Salon · Galerija Ostavinska, Belgrade</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2025</span><span class="cv-t"><em>Unfold</em><small>Body-reactive performance · KP Radionica, Belgrade</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2025</span><span class="cv-t"><em>Fields Music Festival</em><small>Live visual performance · Belgrade</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2023</span><span class="cv-t"><em>Rubezh: Liberty</em><small>Audiovisual performance · Bishkek, Kyrgyzstan</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2016</span><span class="cv-t"><em>Oracle</em><small>Interactive installation · Undark Festival, Yeltsin Centre, Ekaterinburg</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2015</span><span class="cv-t"><em>Urbaurus</em><small>Interactive installation · Undark Festival, Yeltsin Centre, Ekaterinburg</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2005</span><span class="cv-t"><em>Out Video Festival</em><small>Video art screening · Ekaterinburg</small></span></div>
-      </div>
-      <div class="cv-group">
-        <div class="cv-gtitle">Curatorial</div>
-        <div class="cv-entry"><span class="cv-y">2025 —</span><span class="cv-t"><em>BYOB Belgrade</em><small>Open platform for media artists</small></span></div>
-      </div>
-      <div class="cv-group">
-        <div class="cv-gtitle">Residencies</div>
-        <div class="cv-entry"><span class="cv-y">2021</span><span class="cv-t"><em>Siberian Media Campus</em><small>Kansk, Russia</small></span></div>
-      </div>
-    </div>
-
-    <div class="cv-col">
-      <div class="cv-group">
-        <div class="cv-gtitle">Education</div>
-        <div class="cv-entry"><span class="cv-y">2013</span><span class="cv-t"><em>MA Film Production</em> — with distinction<small>RSVPU, Ekaterinburg</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2015</span><span class="cv-t"><em>Undark Media Lab</em><small>Workshop · HR Stamenov · Ekaterinburg</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2022</span><span class="cv-t"><em>History of Contemporary Art</em><small>Boris Klyushnikov · KhMPT RSUH, online</small></span></div>
-        <div class="cv-entry"><span class="cv-y">2022</span><span class="cv-t"><em>Post-documentary in media culture</em><small>Asya Zhetvina &amp; Anna Sopova · Kontseptsiya, online</small></span></div>
-      </div>
-      <div class="cv-group">
-        <div class="cv-gtitle">Technical</div>
-        <div class="cv-entry"><span class="cv-y">RT</span><span class="cv-t">TouchDesigner · Resolume<small>Real-time video systems</small></span></div>
-        <div class="cv-entry"><span class="cv-y">AI</span><span class="cv-t">Stable Diffusion · StreamDiffusion · ComfyUI<small>Generative AI pipelines</small></span></div>
-        <div class="cv-entry"><span class="cv-y">Sensor</span><span class="cv-t">EEG · OSC · motion tracking<small>Sensor-based interaction</small></span></div>
-        <div class="cv-entry"><span class="cv-y">Post</span><span class="cv-t">Live broadcast · colour grading · editing<small>Film &amp; television background</small></span></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>Sasha Snova · Belgrade · © 2026</p>
-  <div class="footer-links">
-    <a href="https://instagram.com/yourhandle" target="_blank">Instagram</a><!-- REPLACE -->
-    <a href="https://t.me/yourhandle" target="_blank">Telegram</a><!-- REPLACE -->
-    <a href="mailto:your@email.com">Email</a><!-- REPLACE -->
-  </div>
+<header class="site-header">
+  <a href="#home" class="availability"><span class="availability-dot" aria-hidden="true"></span><span>Open for collaborations</span></a>
+  <nav class="site-nav" aria-label="Primary" id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer id="contact" class="site-footer">
+  <div class="footer-links" id="flinks"></div>
+  <div class="footer-wordmark-wrap"><span class="footer-wordmark">Sasha Snova</span></div>
 </footer>
-
+<script>
+/* ============ CONTENT (edit here — pages are generated from this object) ============
+   works: order of array = order on site. featured:true = shown on home. status: ''|'archived'|'in development'.
+   Empty strings render as editable placeholders on project pages. blocks: image / video / gallery. */
+var SITE={
+ intro:["A media artist based in Belgrade,","working with generative image","systems, experimental video and","biological signals to explore new","ways of seeing and creating,","live and beyond."],
+ hero:["img/hero/frame_dither.0_1.1.20.jpg","img/hero/frame_dither.0_1.1.4.jpg"],
+ contact:[{t:"Instagram",u:"https://www.instagram.com/sasha__snova"},{t:"Telegram",u:"https://t.me/neurosnova"},{t:"Email",u:"mailto:hey@sashasnova.com"}],
+ showCv:false, /* set true when the CV is filled in */
+ cvPdf:"", /* e.g. "cv.pdf" once the file is in the repo root */
+ statement:["I work with generative systems, biological signals and machine processes to explore the unstable boundaries of perception and interaction.","My practice investigates what happens when different forms of intelligence, perception and agency intersect. I am interested in systems that translate, interpret and transform information in ways that cannot be entirely predicted or controlled. The body, machine learning models, environmental data and other non-human sources become active participants in the production of images, spaces and experiences, rather than tools serving a predetermined outcome.","I approach images and spaces not as representations of something, but as events emerging from a set of relationships. Through audiovisual performance, moving image and experimental installations, I explore states of uncertainty, disorientation and perceptual instability, where familiar structures begin to lose their coherence and unexpected connections become possible. I am interested in how these processes extend beyond the image, shaping spatial conditions and altering the ways bodies, environments and technological systems encounter one another.","My background includes broadcast production, editing and colour grading. This experience informs my ongoing interest in the relationship between images, systems and the conditions of their visibility."],
+ bio:["Sasha Snova is a Belgrade-based media artist working with generative systems, experimental video and biological signals. Her practice explores the intersections of human and non-human perception, machine intelligence and image-making through audiovisual performance, moving image and experimental installations.","She holds an MA in Film Production from RSVPU (2013). Her background in film and television production, including editing, colour grading and live image-making, informs her ongoing exploration of moving images, time-based media and the conditions through which images are produced and perceived.","Alongside her artistic practice, Sasha is involved in developing the independent media art community in Belgrade. She co-organises SYNC Media-Artist Guild, an initiative supporting exchange, experimentation and collaboration among media artists, and organises BYOB (Bring Your Own Beamer) events in Belgrade.","Her work has been presented through exhibitions, audiovisual performances, festivals and independent art initiatives in Serbia and internationally."],
+ /* works: array order = order on site. featured:true = shown on home. status: ""|"archived"|"in development".
+    text fields may be a string or an array of paragraphs. images: files in img/<slug>/ (first = main image). video: embed url.
+    shows:[{title,note,venue,date}], credits:[…], links:[{t,u}] */
+ works:[
+  {slug:"deja-reve",kind:"Live performance",title:"Déjà rêvé",year:"2026",group:"2026",featured:true,
+   medium:"Live performance, projection, EEG, real-time generative image and sound",
+   images:["R0046079.JPG","R0046133.JPG","R0046148.JPG"],
+   desc:["Déjà rêvé is a live audiovisual performance exploring the transition between wakefulness and sleep through a real-time generative system driven by the artist’s brain activity.","Following 24 hours of wakefulness, the artist falls asleep in front of an audience wearing an EEG headset. As her brain activity changes, the system generates images and sound in real time. Visual generation draws on footage recorded throughout the preceding day, while text prompts derived from the artist’s dreams are introduced into the system during the performance. The work traces the transition into sleep through continuously evolving audiovisual material."],
+   context:["The work takes place at the threshold between wakefulness and sleep, memory and dreaming. It explores the unstable relationship between conscious experience, recorded memory and the unpredictable imagery of dreams.","A day of recorded visual material and a month-long dream journal provide different sources for a generative system that brings physiological signals, images and language into interaction. Rather than illustrating or reconstructing dreams, the work creates conditions in which these different forms of information intersect, producing images that cannot be entirely anticipated or controlled."],
+   tech:["An EEG-driven generative system developed in TouchDesigner. Brain activity parameters influence the behaviour of the real-time image generation process.","The visual system operates through an embedding space constructed from frames recorded during the preceding day. These frames are used as source images for img2img generation, while text prompts derived from the artist’s dreams influence the generated imagery during the performance."],
+   shows:[{title:"ULUS 7th Triennale of Extended Media 2026",note:"“Manifest o snovima i sanjanju”, theme: Transpozicije snova",venue:"Art Pavilion “Cvijeta Zuzorić”, Belgrade, Serbia",date:"10 November 2026"}],
+   credits:["Technical support — Andreij Shevchenko, Alex Auvisart"]},
+  {slug:"subconscious-negativity",kind:"Live audiovisual performance",title:"Subconscious Negativity",year:"2026",group:"2026",featured:true,
+   medium:"Live audiovisual performance, EEG, real-time generative image and sound",
+   images:["photo_2026-12-07_22-22-42.jpg"],
+   desc:["A live audiovisual performance in which real-time image generation and sound respond to physiological signals captured from the artist through an EEG headband.","Two contrasting prompts are blended in the video stream: an apocalyptic landscape devoid of people and documentary photographs of ordinary people. Their interaction changes in response to incoming data, causing the visual layers to pulse, collide, freeze, merge into unexpected combinations or dissolve into a blurred haze."],
+   context:["The work explores the instability of perception and the attempt to regulate one’s own mental state. It establishes a feedback relationship between the artist’s physiological activity and a generative system, where biological signals become parameters shaping the behaviour of images and sound.","The contrast between an imagined apocalyptic landscape and documentary images of ordinary people creates an unstable visual field in which two seemingly incompatible realities continuously interact."],
+   tech:["Neiry EEG Headband with four channels (O1, T3, T4, O2). Processed parameters include alpha, beta and theta activity, ratios, arousal, blink detection and heartbeat. Data is transmitted via OSC to TouchDesigner.","TouchDesigner controls real-time image generation using StreamDiffusion. Sound is produced using Ableton Live."],
+   links:[{t:"Custom open-source OSC bridge (GitHub)",u:"https://github.com/sashasnova/Neiry-Band-OSC-TouchDesigner"}],
+   shows:[{title:"BYOBS (Bring Your Own Beamer Serbia)",venue:"Sense_s.space, Belgrade, Serbia",date:"14 March 2026"}],
+   credits:["Sound — Vladimir Razhev"]},
+  {slug:"biohack",kind:"Interactive audiovisual performance",title:"BIOHACK A/V Live",year:"2026",group:"2026",featured:true,
+   medium:"Interactive audiovisual performance, GSR (galvanic skin response), real-time generative video, live electronic sound",
+   images:["photo_2026-12-07_22-25-34.jpg"],
+   desc:["BIOHACK is an interactive audiovisual performance by Censor Magnus and Sasha Snova, combining live electronic sound and generative video through an exchange of biological signals and audio data.","The performance consists of four 10-minute sets, each structured around a distinct group of associations used as prompts for image generation. The prompts are deliberately open-ended, allowing for multiple possible visual interpretations and unexpected generative outcomes.","The incoming imagery is transformed in response to the sound, while a central colour field changes according to the artist’s galvanic skin response (GSR), translating variations in physiological arousal into colour in real time."],
+   context:["The performance explores the body as an interface between sound, image and technological systems. Biological signals and audio are not simply recorded or represented: they become active inputs that shape the audiovisual environment.","Two different forms of bodily interaction enter the same generative process. The musician’s sound is produced through an interaction involving the body, while the artist’s GSR data continuously modifies the colour of the image. The resulting visual composition emerges from the relationship between physiological activity, sound and generative processes."],
+   tech:["GSR sensor data is read via serial communication into TouchDesigner and mapped to colour. Audio reactivity drives the other visual parameters. Real-time generative image processing is structured around four sets of prompts, each corresponding to a different associative theme.","Tools: TouchDesigner, SDXL-Turbo, StreamDiffusion."],
+   links:[{t:"Live recording (YouTube)",u:"https://www.youtube.com/live/fcqngTd3zCQ?si=fBikDcC8OQI-m7iq"}],
+   shows:[{title:"BIOHACK A/V Live",venue:"Kitezh-Grad, Belgrade, Serbia",date:"28 May 2026"}],
+   credits:["Sound — Censor Magnus (Dmitry Demchenko)"]},
+  {slug:"negligible-activity",kind:"Installation",title:"Negligible Activity",year:"2026",group:"2026",featured:true,
+   medium:"Installation, seismic data, projection on sculpture",
+   images:["photo_2026-12-07_22-30-08.jpg"],
+   desc:"An installation in which live seismic data deforms a projected image on a terracotta sculpture by Guri Berg, accompanied by a seismic audio drone.",
+   context:["The work brings together two different approaches to constructing a portrait.","The terracotta sculpture can be understood as a collective portrait of the human: a physical form shaped by accumulated references to the human body. In parallel, a generative model can be approached as a collective cultural portrait, formed through patterns and representations accumulated in its training data.","Seismic activity introduces a third, non-human source into this relationship. Rather than depicting an earthquake or illustrating geological processes, the installation uses seismic measurements to continuously alter the generated image and its projection onto the sculpture.","The work brings together cultural, physical and geological processes without reducing them to a common language. The image becomes a temporary surface where these different systems intersect."],
+   tech:["Seismic data from station GE.PSZ (Piszkés, Hungary) is processed using ObsPy and Python, then sent to TouchDesigner. In TouchDesigner, noise-based deformation is applied to the image before it is projected onto the sculpture. The audio drone is derived from the seismic signal.","Tools: TouchDesigner, SDXL-Turbo, StreamDiffusion."],
+   shows:[{title:"Terra Ephemera",venue:"Centar Terra, Kikinda, Serbia",date:"16 May 2026"},{title:"Pearls made of clay",venue:"Silosi Beograd, Belgrade, Serbia",date:"28 June 2026"}],
+   credits:["Sculpture — Guri Berg","Collaborator and production support — Lightscape Ventures"]},
+  {slug:"latent-rite",kind:"Interactive generative installation",title:"Latent Rite",year:"2025",group:"2025",featured:true,
+   medium:"Interactive generative installation, live organism movement capture, AI image-to-image generation, video projection",
+   images:["photo_2026-12-07_22-45-11.jpg","photo_2026-12-07_22-53-05.jpg"],
+   desc:["Latent Rite is an installation in which the chaotic movement of 50 Zophobas morio larvae is captured by a camera and used as source material for real-time image-to-image generation.","The system transforms the larvae’s movements into a digitally generated parade, visually resembling documentary footage of organised mass spectacles. The projected image places the living organisms and their algorithmically transformed representations in parallel, creating a tension between biological movement and the rigid visual order imposed by the generative system."],
+   context:["The work investigates how living bodies become visual material and how systems of perception transform biological processes into ideological images.","The installation draws a parallel between the chaotic movement of the larvae and the ordered choreography of political parades. Through image-to-image generation, an unpredictable mass of living organisms is translated into a recognisable visual form associated with discipline, collective identity and political spectacle.","The algorithm becomes an active agent in this transformation, producing order without a central human director. The work examines how mechanisms of organisation, control and visual authority can emerge through the interaction of living organisms, machine vision and generative processes.","The viewer is positioned both as an observer and as part of the installation’s spatial arrangement, becoming implicated in the act of looking that turns living movement into spectacle.","The project also considers the continuation of life beyond its use as artistic material: following the installation, the larvae were intended to be raised and released, allowing their existence to continue beyond the conditions of the artwork."],
+   tech:["A camera captures the movement of Zophobas morio larvae. The captured footage is used as the source image for real-time image-to-image generation, transforming the organisms’ movements into a generated parade-like visual sequence.","Tools: TouchDesigner, SDXL-Turbo, StreamDiffusion."],
+   shows:[{title:"Censor Magnus — solo exhibition",venue:"KP Radionica, Belgrade, Serbia",date:"24 October 2025"}]},
+  {slug:"slightly-trembling",kind:"Real-time audiovisual performance",title:"Slightly Trembling",year:"2025",group:"2025",
+   medium:"Real-time audiovisual performance, generative AI, interactive 3D sculpture, live electronic sound",
+   images:["_MG_0544.jpg"],
+   desc:["Slightly Trembling is a real-time audiovisual performance by Sasha Snova, exploring the unstable relationship between body, machine and image.","A dynamic prompting system generates continuous AI responses to the question: “If you were human, what would you see around you right now?” These texts become visual material through StreamDiffusion and TouchDesigner, where the generated imagery is continuously transformed and destabilised.","An interactive 3D sculpture, controlled via Leap Motion, allows the artist to manipulate the visuals through physical movement, creating a feedback loop between body and machine."],
+   context:"The work explores machine perception as a negotiation between autonomy and control. Rather than presenting a finished image, it exposes the ongoing process of its generation, transformation and disintegration.",
+   tech:["The ChatGPT API generates text prompts in response to a recurring question. StreamDiffusion processes the generated imagery in real time within TouchDesigner. Leap Motion tracks the artist’s interaction with a 3D sculpture, translating its movement into visual transformations.","Tools: TouchDesigner, SDXL-Turbo, StreamDiffusion."],
+   shows:[{title:"Slightly Trembling",venue:"KP Radionica, Belgrade, Serbia",date:"16 April 2025"}],
+   credits:["Sound — Ulya Volkova","Sound — Censor Magnus (Dmitry Demchenko)"]},
+  {slug:"turbid-waters",kind:"Multimedia performance",title:"Turbid Waters",year:"2025",group:"2025",
+   medium:"Multimedia performance, butoh dance, generative video, AI image generation, electronic sound",
+   images:["photo_2026-12-07_22-53-08.jpg"],
+   desc:["Turbid Waters is a 20-minute multimedia performance combining butoh dance, generative video and electronic sound.","The dancer’s body is tracked in real time. Its movement becomes input for a generative visual system, where bodily gestures are translated into constantly changing images. The visuals evolve alongside the performance, emerging, dissolving and reappearing in an unstable dialogue between physical movement and algorithmic interpretation."],
+   context:["The work originated from a dream of a house suspended above an ocean, gradually breaking apart and falling into turbulent, opaque water. This image became a starting point for exploring the fragile boundary between security and collapse, and between the meanings humans construct and the indifferent flow of a larger world.","The ocean becomes a metaphor for the information environment: an immense, impersonal accumulation of human knowledge, images, emotions and experiences. AI embodies this environment, reflecting fragments of human culture without placing humanity at its centre. The human body appears not as the master of chaos, but as one of its participants."],
+   tech:["AI-generated imagery is based on a collection of book covers, packaging and photographs. The resulting visuals form a continuously evolving video composition.","Tools: TouchDesigner, SDXL-Turbo, StreamDiffusion."],
+   shows:[{title:"AbsurdiJada Performance Art Salon",venue:"Galerija Ostavinska, Belgrade, Serbia",date:"22 November 2025"}],
+   credits:["Butoh dance — Sharly Kornitskaya","Electronic music — Censor Magnus (Dmitry Demchenko)"]},
+  /* hidden until texts are ready: Unfold (2025), Oracle (2016), Urbaurus (2015) */
+ ],
+ activities:[
+  {group:"Organisation & Community",items:[
+   {title:"SYNC Media-Artist Guild",role:"Co-organiser",venue:"Belgrade",links:[{t:"syncmediaart.com",u:"https://syncmediaart.com/"}]},
+   {title:"BYOB (Bring Your Own Beamer) Serbia",role:"Co-organiser",venue:"Belgrade"}]},
+  {group:"Talks & Participation",items:[
+   {title:"KP Radionica Summer Art Labs",role:"Mentor",desc:"Program: Perception → Code → Projection"},
+   {title:"BYOB Serbia Talks",desc:"“I am the interface: the shifting identity of the artist”"},
+   {title:"“What is media-art” master-class for kids"}]}
+ ],
+ /* item fields: title, year, role, org, venue, desc, links:[{t,u}], images:[{src,alt}] */
+ cv:[
+  {h:"Performances",rows:[]},
+  {h:"Festivals",rows:[]},
+  {h:"Residencies",rows:[]},
+  {h:"Talks and Workshops",rows:[]},
+  {h:"Organisation & Community",rows:[["SYNC Media-Artist Guild","Co-organiser"],["BYOB Belgrade","Co-organiser"]]},
+  {h:"Education",rows:[["RSVPU","MA Film Production","2013"]]},
+  {h:"Professional Experience — Live Broadcast",rows:[["FIFA World Cups 2018 and 2022","Broadcast experience"]]}
+ ]
+};
+/* ============ RENDERING ============ */
+(function(){
+var app=document.getElementById('app'),root=document.documentElement;
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ph(t){return '<span class="ph">[add '+t+']</span>'}
+function rules(){return '<span class="ledger-rule" aria-hidden="true"></span><span class="ledger-rule-hover" aria-hidden="true"></span>'}
+function row(l,vals,href){var lab=href?'<a href="'+href+'">'+e(l)+'</a>':e(l);return '<li class="ledger-row"><span class="ledger-label">'+lab+'</span><div class="ledger-values">'+vals.filter(Boolean).map(function(v){return '<span>'+v+'</span>'}).join('')+'</div>'+rules()+'</li>'}
+function sec(h,body,first,last){return '<section class="ledger'+(first?' ledger--first':'')+(last?' ledger--last':'')+'"><h2 class="ledger-heading">'+e(h)+'</h2><ul class="ledger-list">'+body+'</ul></section>'}
+function prose(a){return '<div class="prose-wrap">'+a.map(function(p){return '<div class="prose"><p>'+e(p)+'</p></div>'}).join('<div style="height:20px"></div>')+'</div>'}
+function workRow(w){return row(w.title,[e(w.kind||''),e(w.year)+(w.status?' · '+e(w.status):'')],'#work-'+w.slug)}
+var pages={
+ home:function(){
+  var h='<section class="hero" aria-label="Introduction"><div class="hero-graph" aria-hidden="true"></div><h1 class="hero-statement">'+SITE.intro.map(function(l,i){return '<span class="hero-line"><span class="hero-line-inner" style="transition-delay:'+(150+i*80)+'ms">'+e(l)+'</span></span>'}).join('')+'</h1><div class="hero-specimen">'+SITE.hero.map(function(p,i){return '<img src="'+e(p)+'" alt="" class="slide'+(i?'':' on')+'"'+(i?' loading="lazy"':'')+'>'}).join('')+'</div></section>';
+  var f=SITE.works.filter(function(w){return w.featured});
+  return h+sec('Selected Works',f.map(workRow).join('')+row('All works',['→'],'#works'),true,true)
+ },
+ works:function(){
+  var g=[],m={};SITE.works.forEach(function(w){if(!m[w.group]){m[w.group]=[];g.push(w.group)}m[w.group].push(w)});
+  return g.map(function(k,i){return sec('Works '+k,m[k].map(workRow).join(''),i==0,i==g.length-1)}).join('')
+ },
+ activities:function(){
+  return SITE.activities.map(function(g,i,a){return sec(g.group,g.items.map(function(x){
+   var links=(x.links||[]).map(function(l){return '<a href="'+e(l.u)+'" target="_blank" rel="noopener noreferrer">'+e(l.t)+'</a>'}).join(' ');
+   var imgs=(x.images||[]).map(function(m){return '<img src="'+e(m.src)+'" alt="'+e(m.alt||'')+'" style="width:100%;display:block">'}).join('');
+   return row(x.title,[e([x.role,x.org,x.venue].filter(Boolean).join(' · ')),e(x.year||''),e(x.desc||''),links,imgs])
+  }).join(''),i==0,i==a.length-1)}).join('')
+ },
+ about:function(){
+  return '<section class="ledger ledger--first"><h2 class="ledger-heading">Artist Statement</h2>'+prose(SITE.statement)+'</section><section class="ledger ledger--last"><h2 class="ledger-heading">Biography</h2>'+prose(SITE.bio)+'</section>'
+ },
+ cv:function(){
+  var s=SITE.cv.filter(function(c){return c.rows.length}).map(function(c,i){return sec(c.h,c.rows.length?c.rows.map(function(r){return row(r[0],r.slice(1).map(e))}).join(''):'<li class="ledger-row"><span class="ledger-label ph">[add entries]</span><div class="ledger-values"></div>'+rules()+'</li>',i==0,false)}).join('');
+  return s+(SITE.cvPdf?'<div class="sub" style="margin-bottom:179px"><a class="bio-link" href="'+e(SITE.cvPdf)+'" download>Download CV (PDF)</a></div>':'')
+ },
+ work:function(slug){
+  var W=SITE.works,i=W.findIndex(function(w){return w.slug==slug});if(i<0)return pages.home();
+  var w=W[i],R=function(l,v){return v.length?row(l,v):''},P=function(v,t){var a=[].concat(v||[]).filter(Boolean);return a.map(e)};
+  var shows=(w.shows&&w.shows.length)?w.shows.map(function(x,k){return row(k?'':'Exhibition / performance',['<b style="font-weight:400">'+e(x.title)+'</b>',e(x.note||''),e(x.venue||''),e(x.date||'')])}).join(''):'';
+  var rows=R('Year',P(w.year,'year'))+R('Medium / format',P(w.medium,'medium'))+(w.status?row('Status',[e(w.status)]):'')+R('Description',P(w.desc,'description'))+R('Conceptual context',P(w.context,'context'))+R('Technical details',P(w.tech,'technical details'))+shows+R('Collaborators & credits',P(w.credits,'credits'))+((w.links&&w.links.length)?row('Links',w.links.map(function(l){return '<a href="'+e(l.u)+'" target="_blank" rel="noopener noreferrer">'+e(l.t)+'</a>'})):'');
+  var im=(w.images||[]).map(function(f){return 'img/'+w.slug+'/'+f}),m='';
+  if(im.length){m='<figure class="media"><img src="'+e(im[0])+'" alt="'+e(w.title)+' — documentation"></figure>';
+   if(im.length>1)m+='<figure class="media"><div class="gal">'+im.slice(1).map(function(p){return '<img src="'+e(p)+'" alt="'+e(w.title)+' — documentation" loading="lazy">'}).join('')+'</div></figure>'}
+  if(w.video)m+='<figure class="media"><iframe src="'+e(w.video)+'" allowfullscreen loading="lazy"></iframe></figure>';
+  var p=W[(i+W.length-1)%W.length],n=W[(i+1)%W.length];
+  return '<section class="ledger ledger--first ledger--last"><h2 class="ledger-heading">'+e(w.title)+'</h2>'+m+'<ul class="ledger-list">'+rows+'</ul><div class="pn"><a class="nav-link" href="#work-'+p.slug+'">← '+e(p.title)+'</a><a class="nav-link" href="#work-'+n.slug+'">'+e(n.title)+' →</a></div></section><div style="height:120px"></div>'
+ }
+};
+var NAV=[['works','Works'],['activities','Activities'],['about','About'],['cv','CV'],['contact','Contact']].filter(function(n){return n[0]!='cv'||SITE.showCv});
+function nav(r){document.getElementById('nav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" class="nav-link'+(r==n[0]||(r=='work'&&n[0]=='works')?' on':'')+'">'+n[1]+'</a>'}).join('')}
+document.getElementById('flinks').innerHTML=SITE.contact.map(function(c){var x=c.u.indexOf('mailto')?' target="_blank" rel="noopener noreferrer"':'';return '<a href="'+e(c.u)+'"'+x+' class="footer-link">'+e(c.t)+'</a>'}).join('');
+var io=null;
+function reveal(){
+ var t=document.querySelectorAll('#app .prose,#app .media,#app .sub,#app .pn,#app .ledger-heading,#app .ledger-row,.footer-wordmark');
+ if(!root.classList.contains('motion-ready')||!('IntersectionObserver' in window)){t.forEach(function(x){x.classList.add('is-visible')});return}
+ if(io)io.disconnect();
+ io=new IntersectionObserver(function(es,o){var k=0;es.forEach(function(en){if(!en.isIntersecting)return;var el=en.target;if(el.classList.contains('ledger-row')){setTimeout(function(){el.classList.add('is-visible')},k++*60)}else el.classList.add('is-visible');o.unobserve(el)})},{threshold:.12,rootMargin:'0px 0px -24px 0px'});
+ t.forEach(function(x){io.observe(x)})
+}
+function route(){
+ var h=(location.hash||'#home').slice(1),r=h,arg;
+ if(h.indexOf('work-')==0){r='work';arg=h.slice(5)}
+ if(h=='contact'){document.getElementById('contact').scrollIntoView();return}
+ if(!pages[r]){r='home'}
+ app.innerHTML=pages[r](arg);nav(r);
+ var t=r=='work'?(SITE.works.filter(function(w){return w.slug==arg})[0]||{}).title:({works:'Works',activities:'Activities',about:'About',cv:'CV'})[r];
+ document.title=(t?t+' — ':'')+'Sasha Snova — Media Artist';
+ window.scrollTo(0,0);reveal()
+}
+try{
+ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+  root.classList.add('motion-ready');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('loaded')})});
+  var g=document.querySelector.bind(document),tk=false;
+  window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var gr=g('.hero-graph'),hr=g('.hero');if(gr&&hr&&scrollY<=hr.offsetHeight+120)gr.style.transform='translate3d(0,'+(scrollY*.15).toFixed(2)+'px,0)'})},{passive:true})
+ }
+}catch(x){root.classList.remove('motion-ready')}
+window.addEventListener('hashchange',route);route();
+setInterval(function(){var im=document.querySelectorAll('.hero-specimen img');if(im.length<2||!root.classList.contains('motion-ready'))return;var k=0;im.forEach(function(x,j){if(x.classList.contains('on'))k=j});im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on')},4500);
+})();
+</script>
 </body>
 </html>
